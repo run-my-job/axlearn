@@ -3,7 +3,7 @@ on: [pull_request, push, merge_group]
 
 jobs:
   build-and-test-job:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         test-group: [a, b, c, d, e]
@@ -17,7 +17,8 @@ jobs:
         # BSD split requires knowing the number of lines and uses "-l XX"
         run: split -n r/5 -a 1 pytest_files.txt split_pytest_files
       - name: Select a test group
-        run: tr '\n' ' ' < split_pytest_files${{ matrix.test-group }} > test_files_oneline
+        run: tr '\n' ' ' < split_pytest_files${{ matrix.test-group }} > 
+          test_files_oneline
       - name: Read test inputs
         id: test-selector
         run: echo "PYTEST_FILES='$(cat test_files_oneline)'" >> "$GITHUB_OUTPUT"
